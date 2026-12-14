@@ -30,7 +30,7 @@ const mark = computed(() => props.article.topic.replace(/\s/g, '').slice(0, 2))
         <span>{{ article.readingMinutes }}분 읽기</span>
       </div>
       <h3>{{ article.title }}</h3>
-      <p>{{ article.excerpt }}</p>
+      <p v-if="article.excerpt">{{ article.excerpt }}</p>
       <div class="byline">
         <img :src="withBase('/logo.svg')" alt="" width="22" height="22">
         <span>더넥스트웹리서치랩</span>
