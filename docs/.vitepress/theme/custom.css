@@ -43,7 +43,23 @@ body {
 
 .VPNav {
   border-bottom: 1px solid #e6e6e6;
+}
+
+.VPNavBar {
+  background: rgba(255, 255, 255, .94);
   backdrop-filter: blur(16px);
+}
+
+.VPNavScreen {
+  z-index: 40;
+  height: calc(100dvh - var(--vp-nav-height));
+  background: #fff;
+}
+
+.VPSidebar.open {
+  display: block;
+  z-index: 45;
+  background: #fff;
 }
 
 .VPNavBar {
@@ -297,7 +313,7 @@ body {
 
 
 @media (min-width: 960px) {
-  .VPSidebar { display: none; }
+  .VPSidebar:not(.open) { display: none; }
   .VPContent.has-sidebar {
     padding-left: 0;
     padding-right: 0;
