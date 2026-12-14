@@ -8,12 +8,13 @@
     "vitepress": "^1.1.4"
   },
   "scripts": {
-    "dev": "vitepress dev docs",
-    "build": "vitepress build docs",
+    "dev": "node scripts/generate-garden-data.mjs && vitepress dev docs",
+    "build": "node scripts/generate-garden-data.mjs && vitepress build docs",
     "preview": "vitepress preview docs",
     "preprocess": "node preprocess.js",
     "release": "node release.js",
     "git:push": "git add -A && git commit -m \"feat: 수정 후 배포\" && git push origin HEAD",
-    "git:build": "npm run preprocess && npm run build && npm run release"
+    "git:build": "npm run preprocess && npm run build && npm run release",
+    "garden:data": "node scripts/generate-garden-data.mjs"
   }
 }

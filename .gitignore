@@ -7,3 +7,4 @@ docs/.vitepress/dist
 docs/.vitepress/.temp
 docs/.vitepress/cache
 assets
+docs/.vitepress/theme/garden-data.json
