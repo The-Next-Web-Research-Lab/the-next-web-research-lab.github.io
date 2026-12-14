@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "node scripts/generate-garden-data.mjs && vitepress dev docs",
-    "build": "node scripts/generate-garden-data.mjs && vitepress build docs",
+    "build": "node scripts/generate-garden-data.mjs && vitepress build docs && node scripts/copy-demo-assets.mjs",
     "preview": "vitepress preview docs",
     "preprocess": "node preprocess.js",
     "release": "node release.js",
