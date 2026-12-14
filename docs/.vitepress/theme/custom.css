@@ -344,3 +344,28 @@ body {
     background: rgba(255, 255, 255, .94);
   }
 }
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .VPNavBarSearch {
+    flex-grow: 0;
+    padding-left: 16px;
+  }
+  .VPNavBarSearch .DocSearch-Button {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .VPNavBarSearch .DocSearch-Button .DocSearch-Button-Placeholder,
+  .VPNavBarSearch .DocSearch-Button .DocSearch-Button-Keys {
+    display: none;
+  }
+  .VPNavBarMenuLink,
+  .VPNavBarMenuGroup .button {
+    padding: 0 8px;
+    font-size: 13.5px;
+  }
+  .VPNavBarTitle .title {
+    font-size: 17px;
+  }
+}
