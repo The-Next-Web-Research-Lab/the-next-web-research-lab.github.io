@@ -94,6 +94,7 @@ export default {
         { text: "CORS와 HTTP Cookie", link: "/essay/cors-and-http-cookie" },
         { text: "FE개발자가 정리한 디자인 가이드", link: "/essay/design-guide" },
         { text: "인증과 인가 구분하기", link: "/essay/authentication-and-authorization" },
+        { text: "DPoP로 토큰을 클라이언트에 묶기", link: "/essay/dpop-sso-authentication" },
         { text: "소프트웨어의 핵심 비기능 요구사항", link: "/essay/non-functional-requirements" },
         { text: "웹 접근성", link: "/essay/web-accessibility" },
       ],
@@ -271,6 +272,10 @@ export default {
           {
             text: "인증과 인가 구분하기",
             link: "/essay/authentication-and-authorization",
+          },
+          {
+            text: "DPoP로 토큰을 클라이언트에 묶기",
+            link: "/essay/dpop-sso-authentication",
           },
           {
             text: "추상화 정리",
