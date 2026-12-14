@@ -1,83 +1,186 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { withBase } from 'vitepress'
-import GardenGraph from './GardenGraph.vue'
+import { computed, onMounted, ref } from 'vue'
+import ArticleRow from './ArticleRow.vue'
 import data from '../garden-data.json'
 
+const priority = ['개발 경험', '좋은 코드', '성능 최적화', 'Web API', 'JavaScript', '프레임워크', '디자인 패턴', '리팩터링', '프로젝트 관리', '프로그래밍 패러다임', 'AWS', '면접', '자기 관리']
+const articles = data.notes
+  .filter((note) => note.publishable)
+  .sort((a, b) => priority.indexOf(a.topic) - priority.indexOf(b.topic) || b.readingMinutes - a.readingMinutes)
 const query = ref('')
-const category = ref('전체')
-const status = ref('전체')
-const categories = ['전체', ...new Set(data.notes.map((note) => note.category))]
-const statuses = [
-  { value: '전체', label: '전체' },
-  { value: 'seed', label: '씨앗' },
-  { value: 'sprout', label: '새싹' },
-  { value: 'evergreen', label: '상록수' },
-]
-const statusLabel = { seed: '씨앗', sprout: '새싹', evergreen: '상록수' }
-const filtered = computed(() => data.notes.filter((note) => {
-  const text = `${note.title} ${note.category} ${note.tags.join(' ')}`.toLowerCase()
-  return (!query.value || text.includes(query.value.toLowerCase()))
-    && (category.value === '전체' || note.category === category.value)
-    && (status.value === '전체' || note.status === status.value)
-}).slice(0, 120))
+const topic = ref('전체')
+const visibleCount = ref(30)
+const topics = computed(() => {
+  const counts = new Map()
+  for (const article of articles) counts.set(article.topic, (counts.get(article.topic) || 0) + 1)
+  return ['전체', ...[...counts.entries()].sort((a, b) => b[1] - a[1]).map(([name]) => name)]
+})
+const filtered = computed(() => articles.filter((article) => {
+  const text = `${article.title} ${article.excerpt} ${article.topic} ${article.category}`.toLowerCase()
+  return (topic.value === '전체' || article.topic === topic.value)
+    && (!query.value || text.includes(query.value.toLowerCase()))
+}))
+const visible = computed(() => filtered.value.slice(0, visibleCount.value))
+
+function selectTopic(next) {
+  topic.value = next
+  visibleCount.value = 30
+}
+
+onMounted(() => {
+  const requested = new URLSearchParams(window.location.search).get('topic')
+  if (requested && topics.value.includes(requested)) topic.value = requested
+})
 </script>
 
 <template>
-  <main class="explorer">
+  <main class="archive">
     <header>
-      <span class="eyebrow">● DIGITAL GARDEN</span>
-      <h1>생각이 자라는 정원</h1>
-      <p>날짜순 목록이 아니라 주제와 연결로 탐색하는 연구 아카이브입니다. 짧은 메모부터 오래 다듬은 글까지, 상태와 함께 살펴보세요.</p>
+      <p class="kicker">ARCHIVE</p>
+      <h1>전체 글</h1>
+      <p>프런트엔드와 웹 기술에 관한 기록을 주제별로 살펴보세요.</p>
     </header>
-    <section class="map-card">
-      <div class="label">LIVING GARDEN MAP</div>
-      <GardenGraph />
+
+    <div class="controls">
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input v-model="query" type="search" placeholder="글 제목이나 내용 검색" aria-label="글 검색">
+      </label>
+      <nav class="topics" aria-label="주제 필터">
+        <button
+          v-for="item in topics"
+          :key="item"
+          type="button"
+          :class="{ active: topic === item }"
+          @click="selectTopic(item)"
+        >
+          {{ item }}
+        </button>
+      </nav>
+    </div>
+
+    <p class="count">{{ filtered.length }}개의 글</p>
+    <section v-if="visible.length" aria-label="글 목록">
+      <ArticleRow v-for="article in visible" :key="article.url" :article="article" compact />
     </section>
-    <section class="controls" aria-label="노트 필터">
-      <input v-model="query" type="search" placeholder="노트 검색" aria-label="노트 검색">
-      <div class="filters">
-        <button v-for="item in categories" :key="item" type="button" :class="{ active: category === item }" @click="category = item">{{ item }}</button>
-      </div>
-      <div class="filters">
-        <button v-for="item in statuses" :key="item.value" type="button" :class="{ active: status === item.value }" @click="status = item.value">{{ item.label }}</button>
-      </div>
-    </section>
-    <p class="count">{{ filtered.length }}개의 노트</p>
-    <section class="notes">
-      <a v-for="note in filtered" :key="note.url" class="note" :href="withBase(note.url)">
-        <span class="status" :class="note.status">{{ statusLabel[note.status] || note.status }}</span>
-        <strong>{{ note.title }}</strong>
-        <span>{{ note.category }}<template v-if="note.backlinks.length"> · 백링크 {{ note.backlinks.length }}</template></span>
-      </a>
-    </section>
+    <p v-else class="empty">조건에 맞는 글이 없습니다.</p>
+    <button
+      v-if="visibleCount < filtered.length"
+      class="more"
+      type="button"
+      @click="visibleCount += 30"
+    >
+      더 보기
+    </button>
   </main>
 </template>
 
 <style scoped>
-.explorer { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 42px 0 72px; }
-.eyebrow { display: inline-flex; padding: 7px 11px; border: 1px solid #cdeeda; border-radius: 999px; background: #e9f7ec; color: #147a3d; font-size: 11px; font-weight: 900; letter-spacing: .16em; }
-h1 { margin: 18px 0 14px; font-size: clamp(40px, 7vw, 68px); line-height: 1; letter-spacing: -.055em; color: #10231a; }
-header p { max-width: 640px; color: #5b6a60; font-size: 16px; line-height: 1.7; word-break: keep-all; }
-.map-card { margin-top: 28px; border: 1px solid rgba(16,35,26,.1); border-radius: 26px; background: rgba(255,255,255,.78); padding: 20px; box-shadow: 0 18px 42px rgba(16,35,26,.08); }
-.label { margin-bottom: 12px; color: #1d9a50; font-size: 11px; font-weight: 950; letter-spacing: .16em; }
-.controls { display: grid; gap: 12px; margin-top: 28px; }
-input { width: 100%; border: 1px solid #ddd6c4; border-radius: 999px; background: #fff; padding: 14px 18px; color: #10231a; font: inherit; outline: none; }
-input:focus { border-color: #1d9a50; box-shadow: 0 0 0 4px rgba(53,199,89,.16); }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; }
-button { border: 1px solid #ddd6c4; border-radius: 999px; background: rgba(255,255,255,.72); padding: 8px 12px; color: #46564d; font: inherit; font-size: 13px; font-weight: 850; cursor: pointer; }
-button.active { border-color: #10231a; background: #10231a; color: #fff; }
-.count { color: #7a7568; font-size: 13px; font-weight: 800; }
-.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.note { min-height: 138px; border: 1px solid rgba(16,35,26,.1); border-radius: 20px; background: rgba(255,255,255,.74); padding: 18px; color: #10231a; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-.note:hover { transform: translateY(-3px); border-color: rgba(29,154,80,.35); box-shadow: 0 16px 34px rgba(16,35,26,.1); }
-.note strong { display: block; margin: 12px 0 10px; line-height: 1.4; letter-spacing: -.025em; word-break: keep-all; }
-.note span:last-child { color: #7a7568; font-size: 13px; }
-.status { font-size: 12px; font-weight: 950; color: #1d9a50; }
-.status.seed { color: #b88600; } .status.sprout { color: #f0732f; }
-:global(.dark) h1, :global(.dark) .note { color: #f2f5ef; }
-:global(.dark) header p { color: #b9c4bb; }
-:global(.dark) .map-card, :global(.dark) .note, :global(.dark) input, :global(.dark) button { background: rgba(255,255,255,.055); border-color: rgba(255,255,255,.12); color: #f2f5ef; }
-@media (max-width: 860px) { .notes { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .explorer { width: calc(100% - 28px); } .notes { grid-template-columns: 1fr; } }
+.archive {
+  width: min(820px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 58px 0 88px;
+  color: #242424;
+}
+.kicker {
+  margin: 0 0 16px;
+  color: #176b3a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+h1 {
+  margin: 0;
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(42px, 6vw, 64px);
+  line-height: 1.15;
+  letter-spacing: -.055em;
+}
+header p:last-child {
+  margin: 18px 0 0;
+  color: #595959;
+  font-size: 18px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.controls {
+  margin-top: 42px;
+  padding: 24px 0;
+  border-top: 1px solid #242424;
+  border-bottom: 1px solid #e6e6e6;
+}
+.search {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 13px 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 999px;
+  background: #fff;
+}
+.search span { color: #6b6b6b; font-size: 20px; line-height: 1; }
+.search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #242424;
+  font: inherit;
+  font-size: 15px;
+}
+.search:focus-within {
+  border-color: #176b3a;
+  box-shadow: 0 0 0 3px rgba(23, 107, 58, .12);
+}
+.topics {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.topics::-webkit-scrollbar { display: none; }
+.topics button {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #424242;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.topics button.active { background: #242424; color: #fff; }
+.count {
+  margin: 28px 0 0;
+  color: #6b6b6b;
+  font-size: 14px;
+  font-weight: 650;
+}
+.empty {
+  padding: 64px 0;
+  color: #6b6b6b;
+  text-align: center;
+}
+.more {
+  display: block;
+  margin: 36px auto 0;
+  padding: 12px 22px;
+  border: 1px solid #242424;
+  border-radius: 999px;
+  background: #fff;
+  color: #242424;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.more:hover { background: #242424; color: #fff; }
+@media (max-width: 640px) {
+  .archive { width: calc(100% - 40px); padding-top: 38px; }
+  h1 { font-size: 42px; }
+  header p:last-child { font-size: 16.5px; }
+  .controls { margin-top: 32px; }
+}
 </style>

@@ -87,7 +87,7 @@ export default {
       activeMatch: "/next-web-research/",
     },
     {
-      text: "정원",
+      text: "전체 글",
       link: "/garden/",
       activeMatch: "/garden/",
     },
