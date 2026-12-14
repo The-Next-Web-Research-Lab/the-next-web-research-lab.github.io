@@ -1,19 +1,15 @@
 export default [
   ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
   ['link', { rel: 'manifest', href: '/manifest.webmanifest' }],
-  ['meta', { name: 'theme-color', content: '#fffdf7' }],
+  ['meta', { name: 'theme-color', content: '#ffffff' }],
+  ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+  ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+  ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap' }],
   ['meta', { property: 'og:type', content: 'website' }],
   ['meta', { property: 'og:site_name', content: '더넥스트웹리서치랩' }],
   ['meta', { property: 'og:image', content: 'https://the-next-web-research-lab.github.io/og-image.svg' }],
   ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ['meta', { name: 'twitter:image', content: 'https://the-next-web-research-lab.github.io/og-image.svg' }],
-  [
-    'script',
-    { type: 'speculationrules' },
-    JSON.stringify({
-      prerender: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }],
-    }),
-  ],
   [
     'script',
     {

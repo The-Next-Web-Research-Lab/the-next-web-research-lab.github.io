@@ -1,134 +1,338 @@
 <script setup>
-import { ref } from 'vue'
+import { computed } from 'vue'
 import { withBase } from 'vitepress'
-import GardenGraph from './GardenGraph.vue'
+import ArticleRow from './ArticleRow.vue'
 import data from '../garden-data.json'
 
-const graph = ref(null)
-const categories = [
-  { title: '프런트엔드', href: '/fe-dev/javascript/', count: data.counts['fe-dev'], text: 'JavaScript, 프레임워크, 좋은 코드와 성능 최적화' },
-  { title: '선행개발', href: '/next-web-research/', count: data.counts['next-web-research'], text: '브라우저 API를 직접 실험하고 기록하는 연구 노트' },
-  { title: '경험정리', href: '/essay/', count: data.counts.essay, text: '개발 과정과 판단, 시행착오를 정리한 에세이' },
-  { title: '백엔드', href: '/be-dev/', count: data.counts['be-dev'], text: 'AWS와 서버 운영에서 얻은 실전 기록' },
-]
-const notes = [
-  { status: '상록수', title: '성능 최적화 노트', href: '/fe-dev/optimization/', category: 'FE Dev' },
-  { status: '새싹', title: '메인 스레드 최적화를 위한 Scheduling API', href: '/next-web-research/scheduling-api', category: 'Web Research' },
-  { status: '상록수', title: '좋은 코드의 기준', href: '/fe-dev/good-code/', category: 'Good Code' },
-  { status: '새싹', title: '개발자의 두 개의 모자', href: '/essay/fe-two-hats', category: 'Essay' },
-]
+const articles = data.notes.filter((note) => note.publishable)
+const byUrl = new Map(articles.map((article) => [article.url, article]))
+const pick = (urls) => urls.map((url) => byUrl.get(url)).filter(Boolean)
+
+const featured = byUrl.get('/fe-dev/good-code/2023') || articles[0]
+const feed = pick([
+  '/next-web-research/scheduling-api',
+  '/fe-dev/optimization/performance-optimization-process',
+  '/essay/fe-two-hats',
+  '/essay/commit-message',
+  '/fe-dev/javascript/concurrency-and-parallelism',
+  '/be-dev/aws/nginx-disk-buffer-overflow',
+  '/essay/design-guide',
+  '/fe-dev/good-code/code-position',
+])
+const editors = pick([
+  '/essay/cors-and-http-cookie',
+  '/fe-dev/optimization/web-vitals',
+  '/essay/authentication-and-authorization',
+  '/fe-dev/refactoring/legacy-code-to-easy-code',
+])
+const topics = computed(() => {
+  const counts = new Map()
+  for (const article of articles) counts.set(article.topic, (counts.get(article.topic) || 0) + 1)
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 9)
+})
 </script>
 
 <template>
-  <main class="garden-home">
-    <section class="hero">
-      <div class="orb orb-a" />
-      <div class="orb orb-b" />
-      <span class="eyebrow">● INTERACTIVE DIGITAL GARDEN</span>
-      <h1>웹을 실험하고,<br><span class="green">생각</span>을 <span class="accent">키웁니다.</span></h1>
-      <p>프런트엔드 기술과 브라우저 API, 좋은 코드에 대한 연구 노트. 완성된 글과 자라는 메모가 서로 연결된, 밝고 정교한 디지털 정원입니다.</p>
-      <div class="actions">
-        <a class="button primary" :href="withBase('/garden/')">정원 둘러보기</a>
-        <a class="button" :href="withBase('/next-web-research/')">대표 글 읽기</a>
-        <button class="button subtle" type="button" @click="graph?.shake()">정원 흔들어보기</button>
-      </div>
+  <main class="blog-home">
+    <section class="masthead">
+      <p class="kicker">THE NEXT WEB RESEARCH LAB</p>
+      <h1>웹을 깊이 이해하기 위한 기록</h1>
+      <p class="standfirst">
+        프런트엔드 기술, 브라우저의 동작, 좋은 코드에 대한 판단을
+        실제 경험과 실험을 바탕으로 정리합니다.
+      </p>
     </section>
 
-    <section class="showcase">
-      <article class="card featured">
-        <div class="label">FEATURED RESEARCH</div>
-        <h2>브라우저 API로 어디까지 만들 수 있을까?</h2>
-        <p>File System, Scheduling, Share API를 직접 실험하며 정리한 연구 시리즈. 읽는 글에서 직접 만져보는 웹으로 확장합니다.</p>
-        <div class="chips">
-          <span class="chip">상록수</span>
-          <span class="chip orange">Web API</span>
-          <span class="chip amber">실험 노트</span>
+    <a v-if="featured" class="featured" :href="withBase(featured.url)">
+      <div class="featured-copy">
+        <p class="section-label">대표 글</p>
+        <h2>{{ featured.title }}</h2>
+        <p>{{ featured.excerpt }}</p>
+        <div class="featured-meta">
+          <img :src="withBase('/logo.svg')" alt="" width="26" height="26">
+          <span>더넥스트웹리서치랩</span>
+          <span aria-hidden="true">·</span>
+          <span>{{ featured.readingMinutes }}분 읽기</span>
         </div>
-      </article>
-      <aside class="card">
-        <div class="label green-label">LIVING GARDEN MAP</div>
-        <GardenGraph ref="graph" />
-        <p class="hint">노드를 드래그하거나 클릭해 주제 입구로 이동할 수 있어요.</p>
+      </div>
+      <div class="featured-visual" aria-hidden="true">
+        <img :src="withBase('/logo.svg')" alt="">
+        <span class="visual-word">Good<br>Code</span>
+        <span class="orbit orbit-a" />
+        <span class="orbit orbit-b" />
+      </div>
+    </a>
+
+    <nav class="topic-strip" aria-label="주제">
+      <a :href="withBase('/garden/')">전체 글</a>
+      <a v-for="[topic] in topics.slice(0, 7)" :key="topic" :href="withBase(`/garden/?topic=${encodeURIComponent(topic)}`)">
+        {{ topic }}
+      </a>
+    </nav>
+
+    <div class="layout">
+      <section class="feed" aria-label="추천 글">
+        <div class="feed-head">
+          <h2>읽어볼 만한 글</h2>
+          <a :href="withBase('/garden/')">전체 보기</a>
+        </div>
+        <ArticleRow v-for="article in feed" :key="article.url" :article="article" />
+      </section>
+
+      <aside class="rail">
+        <section>
+          <h2>주제 탐색</h2>
+          <div class="topic-list">
+            <a v-for="[topic, count] in topics" :key="topic" :href="withBase(`/garden/?topic=${encodeURIComponent(topic)}`)">
+              <span>{{ topic }}</span><span>{{ count }}</span>
+            </a>
+          </div>
+        </section>
+        <section class="editors">
+          <h2>에디터 추천</h2>
+          <a v-for="(article, index) in editors" :key="article.url" :href="withBase(article.url)">
+            <span>{{ String(index + 1).padStart(2, '0') }}</span>
+            <strong>{{ article.title }}</strong>
+          </a>
+        </section>
+        <section class="about">
+          <img :src="withBase('/logo.svg')" alt="" width="42" height="42">
+          <h2>더넥스트웹리서치랩</h2>
+          <p>새로운 웹 기술을 직접 써보고, 오래 남을 판단으로 정리하는 개인 연구 기록입니다.</p>
+        </section>
       </aside>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <span>VIEW TRANSITIONS</span><span>CANVAS GRAPH</span><span>LINK PREVIEW</span><span>COMMAND PALETTE</span><span>WEB API DEMO</span>
     </div>
-
-    <section class="categories" aria-label="카테고리">
-      <a v-for="category in categories" :key="category.title" class="category" :href="withBase(category.href)">
-        <span>{{ category.count }} notes</span>
-        <strong>{{ category.title }}</strong>
-        <p>{{ category.text }}</p>
-      </a>
-    </section>
-
-    <section class="notes" aria-label="추천 노트">
-      <div class="section-head">
-        <div>
-          <div class="label">START HERE</div>
-          <h2>처음이라면 여기서 시작하세요</h2>
-        </div>
-        <a :href="withBase('/garden/')">전체 노트 보기 →</a>
-      </div>
-      <a v-for="note in notes" :key="note.href" class="note-row" :href="withBase(note.href)">
-        <span class="status" :class="{ seed: note.status === '새싹' }">{{ note.status }}</span>
-        <strong>{{ note.title }}</strong>
-        <span>{{ note.category }}</span>
-      </a>
-    </section>
   </main>
 </template>
 
 <style scoped>
-.garden-home { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 72px; }
-.hero { position: relative; overflow: hidden; padding: 54px 8px 34px; }
-.orb { position: absolute; border-radius: 50%; pointer-events: none; }
-.orb-a { width: 340px; height: 340px; right: -110px; top: -150px; background: radial-gradient(circle, rgba(126,226,160,.34), transparent 68%); }
-.orb-b { width: 300px; height: 300px; left: -120px; bottom: -170px; background: radial-gradient(circle, rgba(255,194,75,.34), transparent 68%); }
-.hero > *:not(.orb) { position: relative; z-index: 1; }
-.eyebrow { display: inline-flex; padding: 7px 11px; border: 1px solid #cdeeda; border-radius: 999px; background: #e9f7ec; color: #147a3d; font-size: 11px; font-weight: 900; letter-spacing: .16em; }
-h1 { margin: 20px 0 18px; font-size: clamp(42px, 7vw, 76px); line-height: .98; letter-spacing: -.06em; color: #10231a; }
-.green { color: #1d9a50; } .accent { color: #f0732f; }
-.hero p { max-width: 620px; margin: 0; color: #5b6a60; font-size: 17px; line-height: 1.7; word-break: keep-all; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.button { display: inline-flex; align-items: center; border: 1px solid #ddd6c4; border-radius: 999px; background: #fff; color: #10231a; padding: 12px 17px; font: inherit; font-weight: 900; text-decoration: none; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
-.button:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(16,35,26,.12); }
-.button.primary { border-color: #10231a; background: #10231a; color: #fff; }
-.button.subtle { background: transparent; }
-.showcase { display: grid; grid-template-columns: 1.2fr .9fr; gap: 14px; }
-.card { border: 1px solid rgba(16,35,26,.1); border-radius: 26px; background: rgba(255,255,255,.78); padding: 24px; box-shadow: 0 18px 42px rgba(16,35,26,.08); backdrop-filter: blur(14px); }
-.label { color: #f0732f; font-size: 11px; font-weight: 950; letter-spacing: .16em; }
-.green-label { color: #1d9a50; }
-.card h2 { margin: 12px 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -.04em; color: #10231a; word-break: keep-all; }
-.card p, .hint { color: #5b6a60; line-height: 1.65; }
-.hint { margin: 10px 2px 0; font-size: 13px; }
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
-.chip { border-radius: 999px; background: #e9f7ec; color: #14532d; padding: 6px 9px; font-size: 11px; font-weight: 900; }
-.chip.orange { background: #ffe8d6; color: #8a3b12; } .chip.amber { background: #fff0bd; color: #713f12; }
-.marquee { display: flex; gap: 10px; overflow: hidden; padding: 18px 0 4px; color: #7a7568; font-size: 11px; font-weight: 900; letter-spacing: .13em; white-space: nowrap; }
-.marquee span { border: 1px solid #e5e0d2; border-radius: 999px; background: rgba(255,255,255,.68); padding: 8px 11px; }
-.categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
-.category { border: 1px solid rgba(16,35,26,.1); border-radius: 22px; background: rgba(255,255,255,.72); padding: 20px; color: #10231a; text-decoration: none; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
-.category:hover { transform: translateY(-3px); border-color: rgba(29,154,80,.35); box-shadow: 0 16px 34px rgba(16,35,26,.1); }
-.category span { color: #f0732f; font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-.category strong { display: block; margin: 10px 0 8px; font-size: 21px; letter-spacing: -.03em; }
-.category p { margin: 0; color: #5b6a60; font-size: 14px; line-height: 1.6; word-break: keep-all; }
-.notes { margin-top: 54px; }
-.section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 12px; }
-.section-head h2 { margin: 8px 0 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.045em; color: #10231a; }
-.section-head a { color: #147a3d; font-weight: 900; text-decoration: none; white-space: nowrap; }
-.note-row { display: grid; grid-template-columns: 92px 1fr auto; gap: 14px; align-items: center; padding: 17px 4px; border-top: 1px solid rgba(16,35,26,.1); color: #10231a; text-decoration: none; transition: padding-left .2s ease, background .2s ease; }
-.note-row:hover { padding-left: 12px; background: rgba(255,255,255,.55); }
-.note-row strong { letter-spacing: -.025em; }
-.note-row span:last-child { color: #7a7568; font-size: 13px; }
-.status { color: #1d9a50; font-size: 12px; font-weight: 950; }
-.status.seed { color: #b88600; }
-:global(.dark) .garden-home h1, :global(.dark) .card h2, :global(.dark) .section-head h2, :global(.dark) .category, :global(.dark) .note-row { color: #f2f5ef; }
-:global(.dark) .hero p, :global(.dark) .card p, :global(.dark) .category p { color: #b9c4bb; }
-:global(.dark) .card, :global(.dark) .category { background: rgba(255,255,255,.055); border-color: rgba(255,255,255,.12); }
-@media (max-width: 860px) { .showcase { grid-template-columns: 1fr; } .categories { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .garden-home { width: calc(100% - 28px); padding-top: 8px; } .hero { padding-top: 34px; } .categories { grid-template-columns: 1fr; } .note-row { grid-template-columns: 70px 1fr; } .note-row span:last-child { display: none; } .section-head { align-items: start; flex-direction: column; } }
-@media (prefers-reduced-motion: reduce) { .button, .category, .note-row { transition: none; } }
+.blog-home {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 58px 0 88px;
+  color: #242424;
+}
+.masthead {
+  max-width: 820px;
+  padding-bottom: 42px;
+}
+.kicker,
+.section-label {
+  margin: 0 0 18px;
+  color: #176b3a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.masthead h1 {
+  margin: 0;
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -.055em;
+  word-break: keep-all;
+}
+.standfirst {
+  max-width: 680px;
+  margin: 22px 0 0;
+  color: #595959;
+  font-size: 19px;
+  line-height: 1.72;
+  word-break: keep-all;
+}
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+  min-height: 390px;
+  overflow: hidden;
+  border-top: 1px solid #242424;
+  border-bottom: 1px solid #e6e6e6;
+  color: #242424;
+  text-decoration: none;
+}
+.featured-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 56px 48px 0;
+}
+.featured h2 {
+  margin: 0;
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.3;
+  letter-spacing: -.045em;
+  word-break: keep-all;
+}
+.featured-copy > p:not(.section-label) {
+  display: -webkit-box;
+  margin: 20px 0 0;
+  overflow: hidden;
+  color: #595959;
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.featured-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 30px;
+  color: #6b6b6b;
+  font-size: 14px;
+  font-weight: 650;
+}
+.featured-meta img { border-radius: 7px; }
+.featured-visual {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(255, 194, 75, .42), transparent 30%),
+    radial-gradient(circle at 18% 88%, rgba(53, 199, 89, .24), transparent 36%),
+    #f4f1e8;
+}
+.featured-visual img {
+  position: absolute;
+  left: 42px;
+  top: 42px;
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  box-shadow: 0 18px 38px rgba(16, 35, 26, .18);
+}
+.visual-word {
+  position: absolute;
+  right: 38px;
+  bottom: 34px;
+  color: #173d28;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 58px;
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -.06em;
+  text-align: right;
+}
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(23, 107, 58, .28);
+  border-radius: 50%;
+}
+.orbit-a { width: 330px; height: 330px; right: -110px; top: -130px; }
+.orbit-b { width: 230px; height: 230px; left: -90px; bottom: -110px; }
+.topic-strip {
+  display: flex;
+  gap: 10px;
+  padding: 24px 0;
+  overflow-x: auto;
+  border-bottom: 1px solid #e6e6e6;
+  scrollbar-width: none;
+}
+.topic-strip::-webkit-scrollbar { display: none; }
+.topic-strip a {
+  flex: 0 0 auto;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #242424;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.topic-strip a:hover { background: #e8f3eb; color: #116b35; }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 300px;
+  gap: 72px;
+  align-items: start;
+}
+.feed-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 38px;
+}
+.feed-head h2,
+.rail h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -.03em;
+}
+.feed-head a {
+  color: #176b3a;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.rail {
+  position: sticky;
+  top: 96px;
+  padding-top: 38px;
+}
+.rail section + section {
+  margin-top: 42px;
+  padding-top: 34px;
+  border-top: 1px solid #e6e6e6;
+}
+.topic-list { margin-top: 16px; }
+.topic-list a {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  color: #424242;
+  font-size: 14.5px;
+  text-decoration: none;
+}
+.topic-list a:hover { color: #116b35; }
+.topic-list span:last-child { color: #9a9a9a; }
+.editors a {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eeeeee;
+  color: #242424;
+  text-decoration: none;
+}
+.editors a span {
+  color: #b3b3b1;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 20px;
+  font-weight: 800;
+}
+.editors strong {
+  font-size: 15.5px;
+  line-height: 1.48;
+  letter-spacing: -.025em;
+  word-break: keep-all;
+}
+.about img { border-radius: 11px; }
+.about h2 { margin-top: 16px; }
+.about p {
+  margin: 10px 0 0;
+  color: #6b6b6b;
+  font-size: 14.5px;
+  line-height: 1.68;
+  word-break: keep-all;
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rail { position: static; }
+}
+@media (max-width: 720px) {
+  .blog-home { width: calc(100% - 40px); padding-top: 38px; }
+  .masthead { padding-bottom: 32px; }
+  .masthead h1 { font-size: 40px; }
+  .standfirst { font-size: 17px; }
+  .featured { grid-template-columns: 1fr; }
+  .featured-visual { order: -1; min-height: 230px; }
+  .featured-visual img { left: 26px; top: 26px; width: 58px; height: 58px; border-radius: 14px; }
+  .visual-word { right: 26px; bottom: 24px; font-size: 42px; }
+  .featured-copy { padding: 30px 0 34px; }
+  .featured h2 { font-size: 31px; }
+  .featured-copy > p:not(.section-label) { font-size: 16px; }
+}
 </style>

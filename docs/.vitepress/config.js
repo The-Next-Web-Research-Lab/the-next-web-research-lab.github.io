@@ -7,7 +7,7 @@ import { default as themeLocalesKr } from "./configs/theme-locales-kr";
 export default defineConfig({
   lang: "ko-KR",
   head,
-  appearance: true,
+  appearance: false,
   ignoreDeadLinks: "localhostLinks",
   themeConfig: {
     logo: "/logo.svg",
@@ -22,7 +22,7 @@ export default defineConfig({
       next: "다음 노트",
     },
     lastUpdated: {
-      text: "마지막으로 다듬은 날",
+      text: "마지막 업데이트",
     },
   },
   sitemap: {
@@ -33,7 +33,7 @@ export default defineConfig({
       label: "한국어",
       lang: "ko",
       title: "더넥스트웹리서치랩",
-      description: "프런트엔드 기술 블로그",
+      description: "프런트엔드 기술과 브라우저의 동작, 좋은 코드에 대한 기록",
       themeConfig: {
         ...themeLocalesKr,
         footer: {
