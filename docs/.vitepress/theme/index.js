@@ -12,17 +12,8 @@ export default {
       'doc-after': () => h(Backlinks),
     })
   },
-  enhanceApp({ app, router }) {
+  enhanceApp({ app }) {
     app.component('GardenHome', GardenHome)
     app.component('GardenExplorer', GardenExplorer)
-    if (typeof window !== 'undefined') {
-      const original = router.onBeforeRouteChange
-      router.onBeforeRouteChange = async (to) => {
-        if (original && await original(to) === false) return false
-        if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.startViewTransition(() => {})
-        }
-      }
-    }
   },
 }
