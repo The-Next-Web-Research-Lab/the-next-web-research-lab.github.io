@@ -7,11 +7,22 @@ import { default as themeLocalesKr } from "./configs/theme-locales-kr";
 export default defineConfig({
   lang: "ko-KR",
   head,
-  appearance: "dark",
+  appearance: true,
   ignoreDeadLinks: "localhostLinks",
   themeConfig: {
+    logo: "/logo.svg",
     search: {
       provider: "local",
+    },
+    outline: {
+      label: "이 페이지에서",
+    },
+    docFooter: {
+      prev: "이전 노트",
+      next: "다음 노트",
+    },
+    lastUpdated: {
+      text: "마지막으로 다듬은 날",
     },
   },
   sitemap: {

@@ -86,6 +86,11 @@ export default {
       link: "/next-web-research/",
       activeMatch: "/next-web-research/",
     },
+    {
+      text: "정원",
+      link: "/garden/",
+      activeMatch: "/garden/",
+    },
   ],
   sidebar: {
     "/fe-dev/self-management": [
