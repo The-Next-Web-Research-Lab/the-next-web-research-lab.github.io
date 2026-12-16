@@ -80,25 +80,25 @@ onMounted(() => {
   width: min(820px, calc(100% - 48px));
   margin: 0 auto;
   padding: 58px 0 88px;
-  color: #242424;
+  color: #2b211d;
 }
 .kicker {
   margin: 0 0 16px;
-  color: #176b3a;
+  color: #e85d2a;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .18em;
 }
 h1 {
   margin: 0;
-  font-family: 'Noto Serif KR', serif;
+  font-family: inherit;
   font-size: clamp(42px, 6vw, 64px);
   line-height: 1.15;
   letter-spacing: -.055em;
 }
 header p:last-child {
   margin: 18px 0 0;
-  color: #595959;
+  color: #7a675f;
   font-size: 18px;
   line-height: 1.7;
   word-break: keep-all;
@@ -106,8 +106,8 @@ header p:last-child {
 .controls {
   margin-top: 42px;
   padding: 24px 0;
-  border-top: 1px solid #242424;
-  border-bottom: 1px solid #e6e6e6;
+  border-top: 1px solid #2b211d;
+  border-bottom: 1px solid #f0ddd2;
 }
 .search {
   display: flex;
@@ -116,20 +116,20 @@ header p:last-child {
   padding: 13px 16px;
   border: 1px solid #d9d9d9;
   border-radius: 999px;
-  background: #fff;
+  background: #fffaf6;
 }
-.search span { color: #6b6b6b; font-size: 20px; line-height: 1; }
+.search span { color: #7a675f; font-size: 20px; line-height: 1; }
 .search input {
   width: 100%;
   border: 0;
   outline: 0;
   background: transparent;
-  color: #242424;
+  color: #2b211d;
   font: inherit;
   font-size: 15px;
 }
 .search:focus-within {
-  border-color: #176b3a;
+  border-color: #e85d2a;
   box-shadow: 0 0 0 3px rgba(23, 107, 58, .12);
 }
 .topics {
@@ -145,38 +145,38 @@ header p:last-child {
   padding: 8px 14px;
   border: 0;
   border-radius: 999px;
-  background: #f2f2f2;
-  color: #424242;
+  background: #fff1e8;
+  color: #5f4c44;
   font: inherit;
   font-size: 14px;
   font-weight: 650;
   cursor: pointer;
 }
-.topics button.active { background: #242424; color: #fff; }
+.topics button.active { background: #2b211d; color: #fff; }
 .count {
   margin: 28px 0 0;
-  color: #6b6b6b;
+  color: #7a675f;
   font-size: 14px;
   font-weight: 650;
 }
 .empty {
   padding: 64px 0;
-  color: #6b6b6b;
+  color: #7a675f;
   text-align: center;
 }
 .more {
   display: block;
   margin: 36px auto 0;
   padding: 12px 22px;
-  border: 1px solid #242424;
+  border: 1px solid #2b211d;
   border-radius: 999px;
-  background: #fff;
-  color: #242424;
+  background: #fffaf6;
+  color: #2b211d;
   font: inherit;
   font-weight: 750;
   cursor: pointer;
 }
-.more:hover { background: #242424; color: #fff; }
+.more:hover { background: #2b211d; color: #fff; }
 @media (max-width: 640px) {
   .archive { width: calc(100% - 40px); padding-top: 38px; }
   h1 { font-size: 42px; }
