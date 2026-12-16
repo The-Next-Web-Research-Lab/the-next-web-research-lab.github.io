@@ -35,12 +35,20 @@ const topics = computed(() => {
 <template>
   <main class="blog-home">
     <section class="masthead">
-      <p class="kicker">THE NEXT WEB RESEARCH LAB</p>
-      <h1>웹을 깊이 이해하기 위한 기록</h1>
-      <p class="standfirst">
-        프런트엔드 기술, 브라우저의 동작, 좋은 코드에 대한 판단을
-        실제 경험과 실험을 바탕으로 정리합니다.
-      </p>
+      <div class="masthead-copy">
+        <p class="kicker">THE NEXT WEB RESEARCH LAB</p>
+        <h1>이해하기 쉬운 코드와<br>더 나은 웹을 고민합니다.</h1>
+        <p class="standfirst">
+          2013년부터 프론트엔드 개발자로 일하며, 이해하기 쉬운 코드와
+          성능 최적화를 고민하고 있습니다.
+        </p>
+      </div>
+      <aside class="profile-card">
+        <img :src="withBase('/logo.svg')" alt="조용구 로고">
+        <h2>조용구 · ChoDragon9</h2>
+        <p>시니어 프론트엔드 개발자<br>고양이집사</p>
+        <a href="https://github.com/ChoDragon9" target="_blank" rel="noreferrer">GitHub에서 보기 →</a>
+      </aside>
     </section>
 
     <a v-if="featured" class="featured" :href="withBase(featured.url)">
@@ -58,8 +66,6 @@ const topics = computed(() => {
       <div class="featured-visual" aria-hidden="true">
         <img :src="withBase('/logo.svg')" alt="">
         <span class="visual-word">Good<br>Code</span>
-        <span class="orbit orbit-a" />
-        <span class="orbit orbit-b" />
       </div>
     </a>
 
@@ -95,11 +101,7 @@ const topics = computed(() => {
             <strong>{{ article.title }}</strong>
           </a>
         </section>
-        <section class="about">
-          <img :src="withBase('/logo.svg')" alt="" width="42" height="42">
-          <h2>더넥스트웹리서치랩</h2>
-          <p>새로운 웹 기술을 직접 써보고, 오래 남을 판단으로 정리하는 개인 연구 기록입니다.</p>
-        </section>
+
       </aside>
     </div>
   </main>
@@ -110,24 +112,57 @@ const topics = computed(() => {
   width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
   padding: 58px 0 88px;
-  color: #242424;
+  color: #2b211d;
 }
 .masthead {
-  max-width: 820px;
-  padding-bottom: 42px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+  gap: 56px;
+  align-items: center;
+  padding-bottom: 54px;
+}
+.profile-card {
+  padding: 34px;
+  border: 1px solid #ffd9c7;
+  border-radius: 32px;
+  background: #fff1e8;
+  text-align: center;
+}
+.profile-card img {
+  width: 230px;
+  height: 230px;
+  border-radius: 52px;
+}
+.profile-card h2 {
+  margin: 24px 0 10px;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -.035em;
+}
+.profile-card p {
+  margin: 0;
+  color: #7a675f;
+  line-height: 1.65;
+}
+.profile-card a {
+  display: inline-block;
+  margin-top: 18px;
+  color: #e85d2a;
+  font-weight: 800;
+  text-decoration: none;
 }
 .kicker,
 .section-label {
   margin: 0 0 18px;
-  color: #176b3a;
+  color: #e85d2a;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .18em;
 }
 .masthead h1 {
   margin: 0;
-  font-family: 'Noto Serif KR', serif;
-  font-size: clamp(42px, 6vw, 68px);
+  font-family: inherit;
+  font-size: clamp(42px, 5.2vw, 58px);
   font-weight: 800;
   line-height: 1.16;
   letter-spacing: -.055em;
@@ -136,7 +171,7 @@ const topics = computed(() => {
 .standfirst {
   max-width: 680px;
   margin: 22px 0 0;
-  color: #595959;
+  color: #7a675f;
   font-size: 19px;
   line-height: 1.72;
   word-break: keep-all;
@@ -146,9 +181,9 @@ const topics = computed(() => {
   grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
   min-height: 390px;
   overflow: hidden;
-  border-top: 1px solid #242424;
-  border-bottom: 1px solid #e6e6e6;
-  color: #242424;
+  border-top: 1px solid #2b211d;
+  border-bottom: 1px solid #f0ddd2;
+  color: #2b211d;
   text-decoration: none;
 }
 .featured-copy {
@@ -159,7 +194,7 @@ const topics = computed(() => {
 }
 .featured h2 {
   margin: 0;
-  font-family: 'Noto Serif KR', serif;
+  font-family: inherit;
   font-size: clamp(32px, 4vw, 46px);
   line-height: 1.3;
   letter-spacing: -.045em;
@@ -169,7 +204,7 @@ const topics = computed(() => {
   display: -webkit-box;
   margin: 20px 0 0;
   overflow: hidden;
-  color: #595959;
+  color: #7a675f;
   font-size: 17px;
   line-height: 1.72;
   word-break: keep-all;
@@ -181,7 +216,7 @@ const topics = computed(() => {
   gap: 8px;
   align-items: center;
   margin-top: 30px;
-  color: #6b6b6b;
+  color: #7a675f;
   font-size: 14px;
   font-weight: 650;
 }
@@ -190,10 +225,7 @@ const topics = computed(() => {
   position: relative;
   min-height: 390px;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 78% 18%, rgba(255, 194, 75, .42), transparent 30%),
-    radial-gradient(circle at 18% 88%, rgba(53, 199, 89, .24), transparent 36%),
-    #f4f1e8;
+  background: #ffd9c7;
 }
 .featured-visual img {
   position: absolute;
@@ -208,27 +240,20 @@ const topics = computed(() => {
   position: absolute;
   right: 38px;
   bottom: 34px;
-  color: #173d28;
-  font-family: 'Noto Serif KR', serif;
+  color: #e85d2a;
+  font-family: inherit;
   font-size: 58px;
   font-weight: 900;
   line-height: .98;
   letter-spacing: -.06em;
   text-align: right;
 }
-.orbit {
-  position: absolute;
-  border: 1px solid rgba(23, 107, 58, .28);
-  border-radius: 50%;
-}
-.orbit-a { width: 330px; height: 330px; right: -110px; top: -130px; }
-.orbit-b { width: 230px; height: 230px; left: -90px; bottom: -110px; }
 .topic-strip {
   display: flex;
   gap: 10px;
   padding: 24px 0;
   overflow-x: auto;
-  border-bottom: 1px solid #e6e6e6;
+  border-bottom: 1px solid #f0ddd2;
   scrollbar-width: none;
 }
 .topic-strip::-webkit-scrollbar { display: none; }
@@ -236,13 +261,13 @@ const topics = computed(() => {
   flex: 0 0 auto;
   padding: 9px 15px;
   border-radius: 999px;
-  background: #f2f2f2;
-  color: #242424;
+  background: #fff1e8;
+  color: #2b211d;
   font-size: 14px;
   font-weight: 650;
   text-decoration: none;
 }
-.topic-strip a:hover { background: #e8f3eb; color: #116b35; }
+.topic-strip a:hover { background: #ffd9c7; color: #d94f20; }
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 720px) 300px;
@@ -262,7 +287,7 @@ const topics = computed(() => {
   letter-spacing: -.03em;
 }
 .feed-head a {
-  color: #176b3a;
+  color: #e85d2a;
   font-size: 14px;
   font-weight: 750;
   text-decoration: none;
@@ -275,31 +300,31 @@ const topics = computed(() => {
 .rail section + section {
   margin-top: 42px;
   padding-top: 34px;
-  border-top: 1px solid #e6e6e6;
+  border-top: 1px solid #f0ddd2;
 }
 .topic-list { margin-top: 16px; }
 .topic-list a {
   display: flex;
   justify-content: space-between;
   padding: 9px 0;
-  color: #424242;
+  color: #5f4c44;
   font-size: 14.5px;
   text-decoration: none;
 }
-.topic-list a:hover { color: #116b35; }
-.topic-list span:last-child { color: #9a9a9a; }
+.topic-list a:hover { color: #d94f20; }
+.topic-list span:last-child { color: #b49a8e; }
 .editors a {
   display: grid;
   grid-template-columns: 30px 1fr;
   gap: 10px;
   padding: 15px 0;
-  border-bottom: 1px solid #eeeeee;
-  color: #242424;
+  border-bottom: 1px solid #f5e6dc;
+  color: #2b211d;
   text-decoration: none;
 }
 .editors a span {
-  color: #b3b3b1;
-  font-family: 'Noto Serif KR', serif;
+  color: #c9afa2;
+  font-family: inherit;
   font-size: 20px;
   font-weight: 800;
 }
@@ -313,7 +338,7 @@ const topics = computed(() => {
 .about h2 { margin-top: 16px; }
 .about p {
   margin: 10px 0 0;
-  color: #6b6b6b;
+  color: #7a675f;
   font-size: 14.5px;
   line-height: 1.68;
   word-break: keep-all;
@@ -324,7 +349,9 @@ const topics = computed(() => {
 }
 @media (max-width: 720px) {
   .blog-home { width: calc(100% - 40px); padding-top: 38px; }
-  .masthead { padding-bottom: 32px; }
+  .masthead { grid-template-columns: 1fr; gap: 30px; padding-bottom: 38px; }
+  .profile-card { padding: 26px; }
+  .profile-card img { width: 190px; height: 190px; }
   .masthead h1 { font-size: 40px; }
   .standfirst { font-size: 17px; }
   .featured { grid-template-columns: 1fr; }
