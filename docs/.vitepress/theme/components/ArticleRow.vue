@@ -7,7 +7,14 @@ const props = defineProps({
   compact: { type: Boolean, default: false },
 })
 
-const mark = computed(() => props.article.topic.replace(/\s/g, '').slice(0, 2))
+const mark = computed(() => props.article.topic)
+const markClass = computed(() => {
+  const length = props.article.topic.replace(/\s/g, '').length
+  if (length <= 3) return 'thumb-mark--short'
+  if (length <= 5) return 'thumb-mark--medium'
+  if (length <= 7) return 'thumb-mark--long'
+  return 'thumb-mark--xlong'
+})
 </script>
 
 <template>
@@ -26,7 +33,7 @@ const mark = computed(() => props.article.topic.replace(/\s/g, '').slice(0, 2))
       </div>
     </div>
     <div class="thumb" aria-hidden="true">
-      <span class="thumb-mark">{{ mark }}</span>
+      <span class="thumb-mark" :class="markClass">{{ mark }}</span>
     </div>
   </a>
 </template>
@@ -89,13 +96,25 @@ p {
   overflow: hidden;
   border-radius: 22px;
   background: #ffd9c7;
+  padding: 14px;
 }
 .thumb-mark {
   color: #e85d2a;
-  font-size: 34px;
   font-weight: 800;
-  letter-spacing: -.06em;
+  letter-spacing: -.045em;
+  line-height: 1.25;
+  text-align: center;
+  word-break: keep-all;
 }
+.thumb-mark--short { font-size: 30px; }
+.thumb-mark--medium { font-size: 26px; }
+.thumb-mark--long { font-size: 22px; }
+.thumb-mark--xlong { font-size: 19px; }
+.article-row.compact .thumb { padding: 9px; }
+.article-row.compact .thumb-mark--short { font-size: 22px; }
+.article-row.compact .thumb-mark--medium { font-size: 17px; }
+.article-row.compact .thumb-mark--long { font-size: 16px; }
+.article-row.compact .thumb-mark--xlong { font-size: 14px; }
 .article-row.compact { grid-template-columns: minmax(0, 1fr) 96px; gap: 20px; padding: 24px 0; }
 .article-row.compact h3 { font-size: 21px; }
 .article-row.compact .thumb { width: 96px; }
@@ -104,9 +123,22 @@ p {
   h3 { font-size: 20px; line-height: 1.38; }
   p { font-size: 14px; line-height: 1.55; -webkit-line-clamp: 2; }
   .thumb { width: 88px; }
-  .thumb-mark { font-size: 24px; }
+  .thumb { padding: 9px; }
+  .thumb-mark--short { font-size: 22px; }
+  .thumb-mark--medium { font-size: 17px; }
+  .thumb-mark--long { font-size: 16px; }
+  .thumb-mark--xlong { font-size: 14px; }
   .byline { margin-top: 12px; }
-  .article-row.compact { grid-template-columns: minmax(0, 1fr) 80px; }
+  .thumb-mark--short { font-size: 30px; }
+.thumb-mark--medium { font-size: 26px; }
+.thumb-mark--long { font-size: 22px; }
+.thumb-mark--xlong { font-size: 19px; }
+.article-row.compact .thumb { padding: 9px; }
+.article-row.compact .thumb-mark--short { font-size: 22px; }
+.article-row.compact .thumb-mark--medium { font-size: 17px; }
+.article-row.compact .thumb-mark--long { font-size: 16px; }
+.article-row.compact .thumb-mark--xlong { font-size: 14px; }
+.article-row.compact { grid-template-columns: minmax(0, 1fr) 80px; }
   .article-row.compact .thumb { width: 80px; }
   .article-row.compact h3 { font-size: 19px; }
 }
