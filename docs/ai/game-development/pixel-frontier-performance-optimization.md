@@ -1,11 +1,11 @@
 ---
 title: 피클로 만든 웹 RTS, Canvas 2D에서 WebGL2까지 성능 최적화한 기록
-description: PIXEL FRONTIER의 렌더링 병목을 측정하고 Canvas 2D 캐싱, WebGL2 스프라이트 배칭, Web Worker 경로탐색으로 줄인 과정과 그 한계를 정리한다.
+description: 웹 RTS 게임의 렌더링 병목을 측정하고 Canvas 2D 캐싱, WebGL2 스프라이트 배칭, Web Worker 경로탐색으로 줄인 과정과 그 한계를 정리한다.
 ---
 
 # 피클로 만든 웹 RTS, Canvas 2D에서 WebGL2까지 성능 최적화한 기록
 
-피클(Pickle)로 실시간 전략 게임 **PIXEL FRONTIER**를 만들었다. 종족 3종, 유닛 16종, 건물 21종, 64×64 타일 전장, 전장의 안개, 점막, 중립 감시탑, A\* 경로탐색, 저장과 이어하기까지 들어 있다. 외부 라이브러리 없이 단일 `index.html`과 스프라이트 아틀라스 PNG 3장으로 동작하는 오프라인 미니앱이다.
+피클(Pickle)로 **웹 RTS 게임**을 만들었다. 종족 3종, 유닛 16종, 건물 21종, 64×64 타일 전장, 전장의 안개, 점막, 중립 감시탑, A\* 경로탐색, 저장과 이어하기까지 들어 있다. 외부 라이브러리 없이 단일 `index.html`과 스프라이트 아틀라스 PNG 3장으로 동작하는 오프라인 미니앱이다.
 
 게임이 동작하는 것과 유닛이 몰린 전투에서도 부드럽게 동작하는 것은 다른 문제였다. 그래서 최적화를 세 단계로 나눴다.
 
@@ -13,7 +13,7 @@ description: PIXEL FRONTIER의 렌더링 병목을 측정하고 Canvas 2D 캐싱
 2. **Phase 1**: Canvas 2D 안에서 반복 작업을 줄인다.
 3. **Phase 2**: 월드 렌더링을 WebGL2로 옮기고 경로탐색을 Web Worker로 분리한다.
 
-![실제 휴대폰에서 PIXEL FRONTIER 유닛들이 적 건물을 공격하는 플레이 화면](./img/pixel-frontier-gameplay-attack-anim.webp)
+![실제 휴대폰에서 웹 RTS 게임의 유닛들이 적 건물을 공격하는 플레이 화면](./img/pixel-frontier-gameplay-attack-anim.webp)
 
 위 장면은 실제 휴대폰 플레이 영상에서 추출했다. 선택된 유닛들이 적 건물을 공격하고, 카메라가 전장을 따라 이동하는 동안 미니맵과 명령 UI도 함께 갱신된다.
 
