@@ -6,7 +6,7 @@ import { default as themeLocalesKr } from "./configs/theme-locales-kr";
 export default defineConfig({
   lang: "ko-KR",
   title: "더넥스트웹리서치랩",
-  description: "프런트엔드 기술과 브라우저의 동작, 좋은 코드에 대한 기록",
+  description: "프런트엔드 기술과 AI로 만들고 고친 경험을 담은 기록",
   head,
   appearance: false,
   ignoreDeadLinks: "localhostLinks",

@@ -7,6 +7,7 @@ const docsDir = path.join(root, 'docs')
 const outFile = path.join(docsDir, '.vitepress/theme/garden-data.json')
 const categories = {
   'fe-dev': '프런트엔드',
+  ai: 'AI',
   'be-dev': '백엔드',
   essay: '경험정리',
   'next-web-research': '선행개발',
@@ -14,6 +15,7 @@ const categories = {
   home: '홈',
 }
 const topics = {
+  'game-development': 'AI 게임 제작',
   javascript: 'JavaScript',
   'good-code': '좋은 코드',
   optimization: '성능 최적화',

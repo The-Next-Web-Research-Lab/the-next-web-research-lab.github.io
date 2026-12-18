@@ -72,6 +72,18 @@ export default {
       ],
     },
     {
+      text: "AI",
+      activeMatch: "/ai/",
+      items: [
+        { text: "AI 소개", link: "/ai/" },
+        {
+          text: "AI 게임 제작",
+          link: "/ai/game-development/",
+          activeMatch: "/ai/game-development/",
+        },
+      ],
+    },
+    {
       text: "백엔드",
       activeMatch: "/be-dev/",
       items: [
@@ -119,6 +131,25 @@ export default {
     },
   ],
   sidebar: {
+    "/ai": [
+      {
+        text: "AI 소개",
+        link: "/ai/",
+      },
+      {
+        text: "AI 게임 제작",
+        items: [
+          {
+            text: "AI 게임 제작 소개",
+            link: "/ai/game-development/",
+          },
+          {
+            text: "피클로 만든 웹 RTS, Canvas 2D에서 WebGL2까지 성능 최적화한 기록",
+            link: "/ai/game-development/pixel-frontier-performance-optimization",
+          },
+        ],
+      },
+    ],
     "/fe-dev/self-management": [
       {
         text: "자기 관리",
