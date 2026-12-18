@@ -8,27 +8,35 @@ const articles = data.notes.filter((note) => note.publishable)
 const byUrl = new Map(articles.map((article) => [article.url, article]))
 const pick = (urls) => urls.map((url) => byUrl.get(url)).filter(Boolean)
 
-const featured = byUrl.get('/fe-dev/good-code/2023') || articles[0]
+const featured = byUrl.get('/ai/assistant/muse-slack-email-figma-work') || articles[0]
 const feed = pick([
+  '/ai/game-development/sprite-motion-creation-review',
+  '/ai/game-development/cog-garden-performance-optimization',
   '/ai/game-development/pixel-frontier-performance-optimization',
   '/next-web-research/scheduling-api',
   '/fe-dev/optimization/performance-optimization-process',
   '/essay/fe-two-hats',
   '/essay/commit-message',
   '/fe-dev/javascript/concurrency-and-parallelism',
-  '/be-dev/aws/nginx-disk-buffer-overflow',
-  '/essay/design-guide',
 ])
 const editors = pick([
+  '/essay/dpop-sso-authentication',
   '/essay/cors-and-http-cookie',
   '/fe-dev/optimization/web-vitals',
-  '/essay/authentication-and-authorization',
   '/fe-dev/refactoring/legacy-code-to-easy-code',
 ])
 const topics = computed(() => {
   const counts = new Map()
   for (const article of articles) counts.set(article.topic, (counts.get(article.topic) || 0) + 1)
-  return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 9)
+  const pinned = ['AI 게임 제작', 'AI 비서']
+  return [...counts.entries()]
+    .sort((a, b) => {
+      const pinDiff = (pinned.includes(b[0]) ? 1 : 0) - (pinned.includes(a[0]) ? 1 : 0)
+      if (pinDiff) return pinDiff
+      if (pinned.includes(a[0]) && pinned.includes(b[0])) return pinned.indexOf(a[0]) - pinned.indexOf(b[0])
+      return b[1] - a[1]
+    })
+    .slice(0, 9)
 })
 </script>
 
@@ -65,7 +73,7 @@ const topics = computed(() => {
       </div>
       <div class="featured-visual" aria-hidden="true">
         <img :src="withBase('/logo.svg')" alt="">
-        <span class="visual-word">Good<br>Code</span>
+        <span class="visual-word">AI<br>비서</span>
       </div>
     </a>
 
