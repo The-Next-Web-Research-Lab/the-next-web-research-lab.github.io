@@ -10,6 +10,7 @@ const pick = (urls) => urls.map((url) => byUrl.get(url)).filter(Boolean)
 
 const featured = byUrl.get('/fe-dev/good-code/2023') || articles[0]
 const feed = pick([
+  '/ai/game-development/pixel-frontier-performance-optimization',
   '/next-web-research/scheduling-api',
   '/fe-dev/optimization/performance-optimization-process',
   '/essay/fe-two-hats',
@@ -17,7 +18,6 @@ const feed = pick([
   '/fe-dev/javascript/concurrency-and-parallelism',
   '/be-dev/aws/nginx-disk-buffer-overflow',
   '/essay/design-guide',
-  '/fe-dev/good-code/code-position',
 ])
 const editors = pick([
   '/essay/cors-and-http-cookie',
