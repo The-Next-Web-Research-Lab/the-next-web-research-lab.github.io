@@ -81,6 +81,11 @@ export default {
           link: "/ai/game-development/",
           activeMatch: "/ai/game-development/",
         },
+        {
+          text: "AI 비서",
+          link: "/ai/assistant/",
+          activeMatch: "/ai/assistant/",
+        },
       ],
     },
     {
@@ -150,6 +155,23 @@ export default {
           {
             text: "피클로 만든 농장 자동화 게임, 프레임 작업 345ms를 1.7ms로 줄이기까지",
             link: "/ai/game-development/cog-garden-performance-optimization",
+          },
+          {
+            text: "AI 스프라이트 모션 제작과 검수, 프레임이 튀는 문제를 잡는 법",
+            link: "/ai/game-development/sprite-motion-creation-review",
+          },
+        ],
+      },
+      {
+        text: "AI 비서",
+        items: [
+          {
+            text: "AI 비서 소개",
+            link: "/ai/assistant/",
+          },
+          {
+            text: "Muse에 슬랙·메일·피그마를 연결해 일해본 기록",
+            link: "/ai/assistant/muse-slack-email-figma-work",
           },
         ],
       },

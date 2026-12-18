@@ -16,6 +16,7 @@ const categories = {
 }
 const topics = {
   'game-development': 'AI 게임 제작',
+  assistant: 'AI 비서',
   javascript: 'JavaScript',
   'good-code': '좋은 코드',
   optimization: '성능 최적화',
