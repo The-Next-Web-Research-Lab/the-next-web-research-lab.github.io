@@ -147,6 +147,10 @@ export default {
             text: "피클로 만든 웹 RTS, Canvas 2D에서 WebGL2까지 성능 최적화한 기록",
             link: "/ai/game-development/pixel-frontier-performance-optimization",
           },
+          {
+            text: "피클로 만든 농장 자동화 게임, 프레임 작업 345ms를 1.7ms로 줄이기까지",
+            link: "/ai/game-development/cog-garden-performance-optimization",
+          },
         ],
       },
     ],
