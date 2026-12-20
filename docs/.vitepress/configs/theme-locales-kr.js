@@ -160,6 +160,10 @@ export default {
             text: "AI 스프라이트 모션 제작과 검수, 프레임이 튀는 문제를 잡는 법",
             link: "/ai/game-development/sprite-motion-creation-review",
           },
+          {
+            text: "피클로 9일 동안 게임 10종 만들어본 기록",
+            link: "/ai/game-development/pickle-ten-games-nine-days",
+          },
         ],
       },
       {
