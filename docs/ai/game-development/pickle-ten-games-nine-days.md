@@ -11,7 +11,7 @@ description: 2026년 12월 12일부터 20일까지 피클로 만들어본 게임
 
 이 글의 게임들은 비공식 개인 실험이다. 기존 작품을 모티브로 한 경우에도 원작과는 무관하며, 판매하거나 배포하지 않는다.
 
-아래 순서는 게임을 만든 순서다. 각 화면은 실제 플레이 영상에서 뽑았고, 세로 화면 게임은 조작 버튼 영역을 잘라 플레이 화면이 크게 보이도록 했다.
+아래 순서는 게임을 만든 순서다. 각 게임마다 실제 플레이 영상을 압축해 무음 자동재생 반복으로 넣었다.
 
 | 순서 | 게임 | 유형 |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ description: 2026년 12월 12일부터 20일까지 피클로 만들어본 게임
 
 ## 1. 픽셀 파이터 — 벨트스크롤 액션
 
-![밤거리에서 터렛과 함께 적을 공격하며 37히트 콤보를 이어가는 픽셀 액션 화면](./img/pickle-games-01-belt-scroll-action.webp)
+<video src="/videos/pickle-games/pickle-games-01-belt-scroll-action.mp4" autoplay muted loop playsinline preload="metadata" aria-label="밤거리에서 터렛과 함께 적을 공격하며 37히트 콤보를 이어가는 픽셀 액션 화면" style="width:100%;max-width:400px;display:block;margin:0 auto;border-radius:12px"></video>
 
 첫 번째 《픽셀 파이터》는 픽셀 그래픽의 벨트스크롤 액션이다. 격투, 화염, 빙결, 메카닉처럼 역할이 다른 캐릭터 네 명 중 하나를 고르고, 스테이지에서 적을 상대한다.
 
@@ -38,7 +38,7 @@ description: 2026년 12월 12일부터 20일까지 피클로 만들어본 게임
 
 ## 2. 램프워커: 버던스의 등불 — 메트로배니아형 액션
 
-![어두운 벽돌 던전에서 발판을 오르며 보라색 오브젝트에 다가가는 액션 화면](./img/pickle-games-02-metroidvania-action.webp)
+<video src="/videos/pickle-games/pickle-games-02-metroidvania-action.mp4" autoplay muted loop playsinline preload="metadata" aria-label="어두운 벽돌 던전에서 발판을 오르며 보라색 오브젝트에 다가가는 액션 화면" style="width:100%;max-width:400px;display:block;margin:0 auto;border-radius:12px"></video>
 
 두 번째 《램프워커: 버던스의 등불》은 어두운 던전을 오르내리는 메트로배니아형 액션이다. 베기, 패링, 대시, 점프, 회복 버튼이 있고, 지도 버튼과 체력 표시가 함께 있다.
 
@@ -46,7 +46,7 @@ description: 2026년 12월 12일부터 20일까지 피클로 만들어본 게임
 
 ## 3. 메타몽의 포코피아 — 몬스터 마을 꾸미기
 
-![풀밭과 연못 사이에 몬스터들이 모인 픽셀 마을을 꾸미는 화면](./img/pickle-games-03-monster-village-sim.webp)
+<video src="/videos/pickle-games/pickle-games-03-monster-village-sim.mp4" autoplay muted loop playsinline preload="metadata" aria-label="풀밭과 연못 사이에 몬스터들이 모인 픽셀 마을을 꾸미는 화면" style="width:100%;max-width:400px;display:block;margin:0 auto;border-radius:12px"></video>
 
 세 번째 《메타몽의 포코피아》는 몬스터들과 함께 마을을 꾸미는 생활 시뮬레이션이다. 아침 시간과 자원이 표시되고, 채집과 제작, 변신과 전환 버튼이 있다.
 
@@ -54,7 +54,7 @@ description: 2026년 12월 12일부터 20일까지 피클로 만들어본 게임
 
 ## 4. 섀도우 스윙어 — 흑백 누아르 액션
 
-![비 내리는 흑백 철교 위에서 열차를 쫓는 누아르 액션 화면](./img/pickle-games-04-noir-swing-action.webp)
+<video src="/videos/pickle-games/pickle-games-04-noir-swing-action.mp4" autoplay muted loop playsinline preload="metadata" aria-label="비 내리는 흑백 철교 위에서 열차를 쫓는 누아르 액션 화면" style="width:100%;max-width:400px;display:block;margin:0 auto;border-radius:12px"></video>
 
 네 번째 《섀도우 스윙어》는 흑백 화면의 누아르 액션이다. "선로 위의 그림자는 달린다. 열차가 나를 먼저 찾기 전에."라는 문장으로 스테이지가 시작되고, 철골에 줄을 걸어 달리는 열차를 따라간다.
 
@@ -62,7 +62,7 @@ description: 2026년 12월 12일부터 20일까지 피클로 만들어본 게임
 
 ## 5. 작은 세계 여행 — 탑다운 탐험
 
-![밤의 별빛 해변에서 주민과 수집물을 만나는 탑다운 탐험 화면](./img/pickle-games-05-topdown-exploration.webp)
+<video src="/videos/pickle-games/pickle-games-05-topdown-exploration.mp4" autoplay muted loop playsinline preload="metadata" aria-label="밤의 별빛 해변에서 주민과 수집물을 만나는 탑다운 탐험 화면" style="width:100%;max-width:400px;display:block;margin:0 auto;border-radius:12px"></video>
 
 다섯 번째 《작은 세계 여행》은 위에서 내려다보는 탑다운 탐험 게임이다. 별빛 해변, 안개 호수, 단풍 마을, 대나무 골짜기처럼 지역이 나뉘어 있고, 세계 지도에서 각 지역의 특산물과 사는 사람을 확인할 수 있다.
 
@@ -70,7 +70,7 @@ description: 2026년 12월 12일부터 20일까지 피클로 만들어본 게임
 
 ## 6. 농장 마을 — 농장 자동화
 
-![풍차와 집이 늘어선 마을에서 농사와 생활을 이어가는 횡스크롤 화면](./img/pickle-games-06-farm-automation.webp)
+<video src="/videos/pickle-games/pickle-games-06-farm-automation.mp4" autoplay muted loop playsinline preload="metadata" aria-label="풍차와 집이 늘어선 마을에서 농사와 생활을 이어가는 횡스크롤 화면" style="width:100%;display:block;border-radius:12px"></video>
 
 여섯 번째 《농장 마을》부터는 가로 화면이다. 마을을 돌아다니며 농사, 낚시, 요리를 하고, 톱니와 벨트로 설비를 연결하는 농장 자동화 게임이다.
 
@@ -80,7 +80,7 @@ description: 2026년 12월 12일부터 20일까지 피클로 만들어본 게임
 
 ## 7. 웹 RTS — 실시간 전략
 
-![기지 건물과 유닛을 선택해 명령을 내리는 픽셀 RTS 화면](./img/pickle-games-07-web-rts.webp)
+<video src="/videos/pickle-games/pickle-games-07-web-rts.mp4" autoplay muted loop playsinline preload="metadata" aria-label="기지 건물과 유닛을 선택해 명령을 내리는 픽셀 RTS 화면" style="width:100%;display:block;border-radius:12px"></video>
 
 일곱 번째 《웹 RTS》는 실시간 전략 게임이다. 자원과 인구수가 표시되고, 유닛을 선택해 이동, 공격, 정지 같은 명령을 내린다.
 
@@ -90,7 +90,7 @@ RTS에서는 유닛이 늘어날수록 화면보다 **상태 관리와 명령 �
 
 ## 8. 빛의 실타래 — 단순 조작 힐링 플랫폼
 
-![수채화 산맥과 유적 위를 망토를 펼친 인물이 활공하는 화면](./img/pickle-games-08-watercolor-exploration.webp)
+<video src="/videos/pickle-games/pickle-games-08-watercolor-exploration.mp4" autoplay muted loop playsinline preload="metadata" aria-label="수채화 산맥과 유적 위를 망토를 펼친 인물이 활공하는 화면" style="width:100%;display:block;border-radius:12px"></video>
 
 여덟 번째 《빛의 실타래》는 조작을 단순하게 두고 풍경을 따라가는 힐링 플랫폼 게임이다. 수채화 배경 위에서 망토를 펼친 인물이 유적 사이를 활공하고, 봉인 비석을 찾아가며, 활공과 공명 버튼으로 이동한다.
 
@@ -98,7 +98,7 @@ RTS에서는 유닛이 늘어날수록 화면보다 **상태 관리와 명령 �
 
 ## 9. 오늘도 무사히, 로그아웃 — 우울감을 안고 사는 개발자의 일상
 
-![수채화 라멘집에서 한 끼를 먹는 개발자의 일상 화면](./img/pickle-games-09-developer-life-sim.webp)
+<video src="/videos/pickle-games/pickle-games-09-developer-life-sim.mp4" autoplay muted loop playsinline preload="metadata" aria-label="수채화 라멘집에서 한 끼를 먹는 개발자의 일상 화면" style="width:100%;display:block;border-radius:12px"></video>
 
 아홉 번째 《오늘도 무사히, 로그아웃》은 우울감을 가지고 살아가는 개발자 주인공의 일상을 표현한 게임이다. 경영 게임이 아니다. 날짜와 시간이 흐르고, 지도와 일기가 있어 하루하루의 장면을 따라간다.
 
@@ -106,7 +106,7 @@ RTS에서는 유닛이 늘어날수록 화면보다 **상태 관리와 명령 �
 
 ## 10. 음률의 검무 — 우즈이 텐겐 모티브 박자 액션
 
-![붉은 달 아래 유곽 거리에서 11연격을 이어가는 박자 액션 화면](./img/pickle-games-10-rhythm-slash-action.webp)
+<video src="/videos/pickle-games/pickle-games-10-rhythm-slash-action.mp4" autoplay muted loop playsinline preload="metadata" aria-label="붉은 달 아래 유곽 거리에서 11연격을 이어가는 박자 액션 화면" style="width:100%;display:block;border-radius:12px"></video>
 
 마지막 《음률의 검무》는 《귀멸의 칼날》 환락의 거리편의 우즈이 텐겐을 모티브로 한, 박자에 맞춰 베는 액션 게임이다. 붉은 달 아래 유곽 거리가 배경이고, 음률과 박자가 전투의 중심이다. 적의 예고 링이 닫히는 순간 베면 자동으로 패링되고, 네 박을 완성하면 오의가 열린다. 회피, 점프, 베기, 오의 버튼이 있다.
 
