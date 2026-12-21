@@ -137,8 +137,10 @@ const topics = computed(() => {
   text-align: center;
 }
 .profile-card img {
+  display: block;
   width: 230px;
   height: 230px;
+  margin: 0 auto;
   border-radius: 52px;
 }
 .profile-card h2 {
