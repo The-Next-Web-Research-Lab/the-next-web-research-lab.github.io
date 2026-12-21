@@ -20,10 +20,10 @@ const feed = pick([
   '/essay/commit-message',
 ])
 const editors = pick([
+  '/ai/assistant/muse-slack-email-figma-work',
   '/essay/dpop-sso-authentication',
   '/essay/cors-and-http-cookie',
   '/fe-dev/optimization/web-vitals',
-  '/fe-dev/refactoring/legacy-code-to-easy-code',
 ])
 const topics = computed(() => {
   const counts = new Map()
