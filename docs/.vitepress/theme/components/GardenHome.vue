@@ -20,8 +20,8 @@ const feed = pick([
   '/essay/commit-message',
 ])
 const editors = pick([
-  '/ai/assistant/muse-slack-email-figma-work',
   '/essay/dpop-sso-authentication',
+  '/ai/game-development/sprite-motion-creation-review',
   '/essay/cors-and-http-cookie',
   '/fe-dev/optimization/web-vitals',
 ])
