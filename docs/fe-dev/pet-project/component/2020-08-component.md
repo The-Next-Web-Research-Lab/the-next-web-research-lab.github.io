@@ -94,7 +94,7 @@ title: 2020.08 Component
 #### observer
 <<< @/fe-dev/pet-project/component/2020-08-component/core/helper/observer.js
 
-- 옵져버 패턴을 구현한 함수다.
+- 옵저버 패턴을 구현한 함수다.
 
 ### 스토어
 <<< @/fe-dev/pet-project/component/2020-08-component/core/store.js

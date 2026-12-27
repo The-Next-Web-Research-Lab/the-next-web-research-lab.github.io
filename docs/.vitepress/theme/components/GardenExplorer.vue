@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import ArticleRow from './ArticleRow.vue'
 import data from '../garden-data.json'
 
-const priority = ['개발 경험', '좋은 코드', '성능 최적화', 'Web API', 'JavaScript', '프레임워크', '디자인 패턴', '리팩터링', '프로젝트 관리', '프로그래밍 패러다임', 'AWS', '면접', '자기 관리']
+const priority = ['개발 경험', '좋은 코드', '성능 최적화', 'Web API', 'JavaScript', '프레임워크', '디자인 패턴', '리팩토링', '프로젝트 관리', '프로그래밍 패러다임', 'AWS', '면접', '자기 관리']
 const articles = data.notes
   .filter((note) => note.publishable)
   .sort((a, b) => priority.indexOf(a.topic) - priority.indexOf(b.topic) || b.readingMinutes - a.readingMinutes)

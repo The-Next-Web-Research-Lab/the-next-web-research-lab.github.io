@@ -1,8 +1,8 @@
 ---
-title: 개방-패쇄 원칙
+title: 개방-폐쇄 원칙
 ---
-# SOLID 원칙 시리즈 - 개방-패쇄 원칙
-## OCP: 개방-패쇄 원칙 (Open-Closed Principle)
+# SOLID 원칙 시리즈 - 개방-폐쇄 원칙
+## OCP: 개방-폐쇄 원칙 (Open-Closed Principle)
 개방 폐쇄 원칙은
 "소프트웨어 개체(artifact)는 확장에는 열려 있어야 하고, 변경에는 닫혀있어야 한다."를 의미한다.
 

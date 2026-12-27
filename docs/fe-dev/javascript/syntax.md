@@ -12,7 +12,7 @@ title: 자바스크립트 문법 한장에 정리
 
 ## var vs let
 ### var is Function Scope
-var 키워드는 Function Scope로 블럭에 정의를 해도 블럭 밖에서 사용이 가능합니다.
+var 키워드는 Function Scope로 블록에 정의를 해도 블록 밖에서 사용이 가능합니다.
 ```js
 if (true) {
   var x = 3
@@ -20,7 +20,7 @@ if (true) {
 console.log(x) //3
 ```
 ### let is Block Scope
-let 키워드는 Block Scope로 블럭에 정의 후 블럭 밖에서 참조시 ReferenceError가 발생하게 됩니다.
+let 키워드는 Block Scope로 블록에 정의 후 블록 밖에서 참조시 ReferenceError가 발생하게 됩니다.
 ```js
 if (true) {
   let x = 3
@@ -29,10 +29,10 @@ console.log(x) //ReferenceError
 ```
 ## var vs let - loop scoping
 for 루프를 통해 Function Scope와 Block Scope의 차이를 알수 있습니다.
-var 키워드의 경우 for 의 선언문에 정의된 변수는 블럭 밖에서 사용할 수 있습니다.
+var 키워드의 경우 for 의 선언문에 정의된 변수는 블록 밖에서 사용할 수 있습니다.
 그렇기 때문에 for 밖에서 선언을 하기도 했습니다.
 let 키워드를 사용할 경우 for 선언문에 정의를 해도 
-블럭 밖에서 사용을 할 수 없기 때문에 더이상 for loop를 사용하기 전에 같은 변수를 정의할 필요없어졌습니다.
+블록 밖에서 사용을 할 수 없기 때문에 더이상 for loop를 사용하기 전에 같은 변수를 정의할 필요없어졌습니다.
 ```js
 for(var i = 0; i < 3; i++) {}
 console.log(i); //3
@@ -322,7 +322,7 @@ const mergedObj = {...obj1, ...obj2}
 ```
 
 ## String Template
-이 기능은 View 레이어에서 탬플릿 엔진을 사용하는 것 처럼 변수와 연산 기능을 수행할 수 있는 탬플릿 기능입니다. 백틱이라는 것으로 감싸주고 ${}를 사용하면 문자열속에 변수를 사용할 수 있습니다.
+이 기능은 View 레이어에서 템플릿 엔진을 사용하는 것 처럼 변수와 연산 기능을 수행할 수 있는 템플릿 기능입니다. 백틱이라는 것으로 감싸주고 ${}를 사용하면 문자열속에 변수를 사용할 수 있습니다.
 ### String concatenation
 ```js
 const name = 'Peter'

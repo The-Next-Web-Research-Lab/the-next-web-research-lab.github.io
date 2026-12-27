@@ -15,7 +15,7 @@ title: 2019.07.21 Angular의 강력함과 아쉬운점
 - TypeScript의 강력함
 - Angular의 강력한 Component의 볼륨을 줄여주는 도구들
   - 일단 Component가 무엇인가
-  - 탬플릿만 사용되는 로직은 Pipe로 만들자
+  - 템플릿만 사용되는 로직은 Pipe로 만들자
   - DOM의 동작은 Directive로 만들자
   - 그래도 Component가 커지면 Service로 분리하자
 - Angular의 메타몽인 Service
@@ -108,8 +108,8 @@ class HelloComponent {}
 <hello-component></hello-component>
 ```
 
-#### 탬플릿만 사용되는 로직은 Pipe로 만들자
-간혹 탬플릿에서만 사용되는 로직들이 있다. Angular에서는 탬플릿에서만 사용되는 로직은 Pipe로 정의할 수 있게 제공한다.
+#### 템플릿만 사용되는 로직은 Pipe로 만들자
+간혹 템플릿에서만 사용되는 로직들이 있다. Angular에서는 템플릿에서만 사용되는 로직은 Pipe로 정의할 수 있게 제공한다.
 
 Date 객체를 년월일로 UI에 표시하는 것을 가정하겠다. Date를 년월일로 표시하는 이유는 시각적인 표현을 위한 것이다. 이런 상황일 때 Pipe를 사용한다.
 ```ts
@@ -168,7 +168,7 @@ export class DebounceSubmitDirective {
   }
 }
 ```
-탬플릿에서는 이렇게 사용된다. 버튼에 debounce-submit를 정의하고, mySubmit로 이벤트를 받는 다.
+템플릿에서는 이렇게 사용된다. 버튼에 debounce-submit를 정의하고, mySubmit로 이벤트를 받는 다.
 ```ts
 @Component({
   selector: 'app-root',
@@ -254,7 +254,7 @@ Service는 세 가지 역할을 수행하고 있다. API 통신, 상태관리, �
 네이밍을 변경함으로써 Service의 역할이 기술된다. 역할이 기술되기 때문에 내부 코드를 작성할 때 해당 코드의 역할과 일치하는지 쉽게 알 수 있게 되었다.
 
 ### [요약] Component 작업 시 체크 포인트
-- 탬플릿에만 사용되는 로직인가?
+- 템플릿에만 사용되는 로직인가?
   - Pipe로 분리
 - DOM 조작이 중복되는가?
   - Directive로 중복 해결

@@ -20,7 +20,7 @@ export default {
           activeMatch: "/fe-dev/good-code/",
         },
         {
-          text: "리팩터링",
+          text: "리팩토링",
           link: "/fe-dev/refactoring/",
           activeMatch: "/fe-dev/refactoring/",
         },
@@ -216,7 +216,7 @@ export default {
         link: "/fe-dev/self-management/project-history",
       },
       {
-        text: "스트레스 관리: 나를 리팩터링 해서 스트레스 관리하기",
+        text: "스트레스 관리: 나를 리팩토링 해서 스트레스 관리하기",
         link: "/fe-dev/self-management/stress-management",
       },
     ],
@@ -435,7 +435,7 @@ export default {
             link: "/essay/safe-chain",
           },
           {
-            text: "옵져버 매커니즘",
+            text: "옵저버 메커니즘",
             link: "/essay/observation-mechanism",
           },
         ],
@@ -447,7 +447,7 @@ export default {
         link: "/fe-dev/books/",
       },
       {
-        text: "프로그래밍 페러다임",
+        text: "프로그래밍 패러다임",
         items: [
           {
             text: "객체지향의 사실과 오해",
@@ -848,11 +848,11 @@ export default {
     ],
     "/fe-dev/refactoring": [
       {
-        text: "리팩터링",
+        text: "리팩토링",
         link: "/fe-dev/refactoring/",
       },
       {
-        text: "구조 리펙토링 정리",
+        text: "구조 리팩토링 정리",
         link: "/fe-dev/refactoring/structure-refactoring",
       },
       {
@@ -864,7 +864,7 @@ export default {
         link: "/fe-dev/refactoring/legacy-code-to-easy-code-2",
       },
       {
-        text: "리펙토링 정의와 결과",
+        text: "리팩토링 정의와 결과",
         link: "/fe-dev/refactoring/refactoring-meaning-and-result",
       },
       {
@@ -926,7 +926,7 @@ export default {
             link: "/fe-dev/good-code/solid-srp",
           },
           {
-            text: "개방-패쇄 원칙",
+            text: "개방-폐쇄 원칙",
             link: "/fe-dev/good-code/solid-ocp",
           },
           {

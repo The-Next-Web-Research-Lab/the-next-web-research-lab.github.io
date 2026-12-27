@@ -23,7 +23,7 @@ const topics = {
   optimization: '성능 최적화',
   framework: '프레임워크',
   'design-patterns': '디자인 패턴',
-  refactoring: '리팩터링',
+  refactoring: '리팩토링',
   paradigm: '프로그래밍 패러다임',
   'project-management': '프로젝트 관리',
   'self-management': '자기 관리',
