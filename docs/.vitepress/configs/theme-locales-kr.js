@@ -154,7 +154,7 @@ export default {
             link: "/ai/game-development/",
           },
           {
-            text: "피클로 만든 웹 RTS, Canvas 2D에서 WebGL2까지 성능 최적화한 기록",
+            text: "피클로 만든 웹 RTS, Canvas 2D 병목을 줄인 성능 최적화 기록",
             link: "/ai/game-development/pixel-frontier-performance-optimization",
           },
           {
