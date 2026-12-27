@@ -169,6 +169,10 @@ export default {
             text: "피클로 9일 동안 게임 10종 만들어본 기록",
             link: "/ai/game-development/pickle-ten-games-nine-days",
           },
+          {
+            text: "《팔도 농장일기》와 《12번째 기사》 플레이 기록 — 방향 수정부터 설원 보스까지",
+            link: "/ai/game-development/paldo-and-ashen-oath-showcase",
+          },
         ],
       },
       {
@@ -181,6 +185,10 @@ export default {
           {
             text: "Muse에 슬랙·메일·피그마를 연결해 일해본 기록",
             link: "/ai/assistant/muse-slack-email-figma-work",
+          },
+          {
+            text: "Drive와 Gmail로 이미지 요청을 돌린 기록 — 팔도 농장일기 Agent Loop",
+            link: "/ai/assistant/drive-gmail-image-agent-loop",
           },
         ],
       },

@@ -8,16 +8,16 @@ const articles = data.notes.filter((note) => note.publishable)
 const byUrl = new Map(articles.map((article) => [article.url, article]))
 const pick = (urls) => urls.map((url) => byUrl.get(url)).filter(Boolean)
 
-const featured = byUrl.get('/ai/dev-agents/muse-channel-team-roles') || articles[0]
+const featured = byUrl.get('/ai/game-development/paldo-and-ashen-oath-showcase') || articles[0]
 const feed = pick([
+  '/ai/assistant/drive-gmail-image-agent-loop',
+  '/ai/dev-agents/muse-channel-team-roles',
   '/ai/game-development/pickle-ten-games-nine-days',
   '/ai/assistant/muse-slack-email-figma-work',
   '/ai/game-development/sprite-motion-creation-review',
   '/ai/game-development/cog-garden-performance-optimization',
   '/ai/game-development/pixel-frontier-performance-optimization',
   '/next-web-research/scheduling-api',
-  '/fe-dev/optimization/performance-optimization-process',
-  '/essay/fe-two-hats',
 ])
 const editors = pick([
   '/essay/dpop-sso-authentication',
@@ -73,7 +73,7 @@ const topics = computed(() => {
       </div>
       <div class="featured-visual" aria-hidden="true">
         <img :src="withBase('/logo.svg')" alt="">
-        <span class="visual-word">AI<br>개발 에이전트</span>
+        <span class="visual-word">AI<br>게임 제작</span>
       </div>
     </a>
 
