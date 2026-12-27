@@ -25,6 +25,41 @@ const editors = pick([
   '/essay/cors-and-http-cookie',
   '/fe-dev/optimization/web-vitals',
 ])
+const series = [
+  {
+    tag: '좋은 코드',
+    title: '이해하기 쉬운 코드',
+    description: '이름 짓기부터 함수와 코드의 자리까지, 코드 리뷰에서 다듬은 기준을 모았습니다.',
+    href: '/fe-dev/good-code/',
+    links: pick([
+      '/fe-dev/good-code/easy-code',
+      '/fe-dev/good-code/date-helper-development',
+      '/fe-dev/good-code/2023',
+    ]),
+  },
+  {
+    tag: '경험 정리',
+    title: '설계 · 협업 · 에세이',
+    description: '새 서비스를 시작하며 세운 구조와, 동료와 일하는 방법을 정리했습니다.',
+    href: '/essay/',
+    links: pick([
+      '/essay/2019-new-service-building',
+      '/essay/fe-two-hats',
+      '/essay/non-functional-requirements',
+    ]),
+  },
+  {
+    tag: 'AI 실험',
+    title: '웹 실험 · 성능 · AI 제작',
+    description: '피클로 게임을 만들고, 병목을 재어 줄이고, 이미지 요청을 돌린 최근 기록입니다.',
+    href: '/ai/',
+    links: pick([
+      '/ai/game-development/pickle-ten-games-nine-days',
+      '/ai/game-development/cog-garden-performance-optimization',
+      '/ai/assistant/drive-gmail-image-agent-loop',
+    ]),
+  },
+]
 const topics = computed(() => {
   const counts = new Map()
   for (const article of articles) counts.set(article.topic, (counts.get(article.topic) || 0) + 1)
@@ -83,6 +118,35 @@ const topics = computed(() => {
         {{ topic }}
       </a>
     </nav>
+
+    <section class="series" aria-labelledby="series-title">
+      <div class="series-head">
+        <div>
+          <p class="section-label">대표 시리즈</p>
+          <h2 id="series-title">오래 읽히는 글</h2>
+        </div>
+        <p class="series-lead">최신 글 아래에 묻혀 있던 오래된 기록을 세 갈래로 골랐습니다.</p>
+      </div>
+      <div class="series-grid">
+        <article v-for="group in series" :key="group.title" class="series-card">
+          <p class="series-tag">{{ group.tag }}</p>
+          <h3>{{ group.title }}</h3>
+          <p class="series-desc">{{ group.description }}</p>
+          <ol class="series-list">
+            <li v-for="(article, index) in group.links" :key="article.url">
+              <a :href="withBase(article.url)">
+                <span class="series-num">{{ String(index + 1).padStart(2, '0') }}</span>
+                <span class="series-copy">
+                  <strong>{{ article.title }}</strong>
+                  <small>{{ article.readingMinutes }}분 읽기</small>
+                </span>
+              </a>
+            </li>
+          </ol>
+          <a class="series-more" :href="withBase(group.href)">모아 보기 →</a>
+        </article>
+      </div>
+    </section>
 
     <div class="layout">
       <section class="feed" aria-label="추천 글">
@@ -278,6 +342,122 @@ const topics = computed(() => {
   text-decoration: none;
 }
 .topic-strip a:hover { background: #ffd9c7; color: #d94f20; }
+.series {
+  padding: 46px 0 54px;
+  border-bottom: 1px solid #f0ddd2;
+}
+.series-head {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.series-head .section-label {
+  margin-bottom: 12px;
+}
+.series-head h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+.series-lead {
+  max-width: 360px;
+  margin: 0 0 3px;
+  color: #7a675f;
+  font-size: 15px;
+  line-height: 1.65;
+  text-align: right;
+  word-break: keep-all;
+}
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+.series-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 22px;
+  border: 1px solid #f0ddd2;
+  border-radius: 26px;
+  background: #fff7f0;
+}
+.series-tag {
+  margin: 0;
+  color: #e85d2a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.series-card h3 {
+  margin: 10px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -.04em;
+  word-break: keep-all;
+}
+.series-desc {
+  margin: 10px 0 0;
+  color: #7a675f;
+  font-size: 14.5px;
+  line-height: 1.62;
+  word-break: keep-all;
+}
+.series-list {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #f0ddd2;
+}
+.series-list li {
+  border-bottom: 1px solid #f0ddd2;
+}
+.series-list a {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding: 13px 0;
+  color: #2b211d;
+  text-decoration: none;
+}
+.series-num {
+  color: #c9afa2;
+  font-size: 15px;
+  font-weight: 800;
+}
+.series-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.series-copy strong {
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: -.025em;
+  word-break: keep-all;
+  transition: color .18s ease;
+}
+.series-list a:hover strong { color: #d94f20; }
+.series-copy small {
+  color: #7a675f;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.series-more {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 16px;
+  color: #e85d2a;
+  font-size: 13.5px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.series-more:hover { color: #d94f20; }
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 720px) 300px;
@@ -356,6 +536,8 @@ const topics = computed(() => {
 @media (max-width: 960px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .rail { position: static; }
+  .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .series-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {
   .blog-home { width: calc(100% - 40px); padding-top: 38px; }
@@ -371,5 +553,13 @@ const topics = computed(() => {
   .featured-copy { padding: 30px 0 34px; }
   .featured h2 { font-size: 31px; }
   .featured-copy > p:not(.section-label) { font-size: 16px; }
+  .series { padding: 36px 0 42px; }
+  .series-head { flex-direction: column; gap: 10px; align-items: flex-start; }
+  .series-head h2 { font-size: 24px; }
+  .series-lead { max-width: none; text-align: left; font-size: 14.5px; }
+  .series-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 20px; }
+  .series-card:last-child:nth-child(odd) { grid-column: auto; }
+  .series-card { padding: 22px 20px 18px; }
+  .series-card h3 { font-size: 20px; }
 }
 </style>
