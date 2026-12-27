@@ -8,8 +8,9 @@ const articles = data.notes.filter((note) => note.publishable)
 const byUrl = new Map(articles.map((article) => [article.url, article]))
 const pick = (urls) => urls.map((url) => byUrl.get(url)).filter(Boolean)
 
-const featured = byUrl.get('/ai/game-development/pickle-ten-games-nine-days') || articles[0]
+const featured = byUrl.get('/ai/dev-agents/muse-channel-team-roles') || articles[0]
 const feed = pick([
+  '/ai/game-development/pickle-ten-games-nine-days',
   '/ai/assistant/muse-slack-email-figma-work',
   '/ai/game-development/sprite-motion-creation-review',
   '/ai/game-development/cog-garden-performance-optimization',
@@ -17,7 +18,6 @@ const feed = pick([
   '/next-web-research/scheduling-api',
   '/fe-dev/optimization/performance-optimization-process',
   '/essay/fe-two-hats',
-  '/essay/commit-message',
 ])
 const editors = pick([
   '/essay/dpop-sso-authentication',
@@ -28,7 +28,7 @@ const editors = pick([
 const topics = computed(() => {
   const counts = new Map()
   for (const article of articles) counts.set(article.topic, (counts.get(article.topic) || 0) + 1)
-  const pinned = ['AI 게임 제작', 'AI 비서']
+  const pinned = ['AI 개발 에이전트', 'AI 게임 제작', 'AI 비서']
   return [...counts.entries()]
     .sort((a, b) => {
       const pinDiff = (pinned.includes(b[0]) ? 1 : 0) - (pinned.includes(a[0]) ? 1 : 0)
@@ -73,7 +73,7 @@ const topics = computed(() => {
       </div>
       <div class="featured-visual" aria-hidden="true">
         <img :src="withBase('/logo.svg')" alt="">
-        <span class="visual-word">AI<br>게임 제작</span>
+        <span class="visual-word">AI<br>개발 에이전트</span>
       </div>
     </a>
 

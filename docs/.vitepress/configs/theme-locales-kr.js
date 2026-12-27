@@ -86,6 +86,11 @@ export default {
           link: "/ai/assistant/",
           activeMatch: "/ai/assistant/",
         },
+        {
+          text: "AI 개발 에이전트",
+          link: "/ai/dev-agents/",
+          activeMatch: "/ai/dev-agents/",
+        },
       ],
     },
     {
@@ -176,6 +181,19 @@ export default {
           {
             text: "Muse에 슬랙·메일·피그마를 연결해 일해본 기록",
             link: "/ai/assistant/muse-slack-email-figma-work",
+          },
+        ],
+      },
+      {
+        text: "AI 개발 에이전트",
+        items: [
+          {
+            text: "AI 개발 에이전트 소개",
+            link: "/ai/dev-agents/",
+          },
+          {
+            text: "Muse에서 채널 셋으로 개발팀을 나눠본 기록",
+            link: "/ai/dev-agents/muse-channel-team-roles",
           },
         ],
       },
