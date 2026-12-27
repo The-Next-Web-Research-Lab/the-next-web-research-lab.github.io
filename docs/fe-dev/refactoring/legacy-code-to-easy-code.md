@@ -72,7 +72,7 @@ const ages = users.map(({age}) => age)
 **두번째는 외부라이브러리에 결합도가 강한코드들을 정리**했다.
 많은 파일들에 외부 의존성이 생기면 나중에 수정하기 힘들뿐더러 중복코드 발생된다.
 
-예를들어 Material 라이브러리의 **MatSnackBar**은 **this.snackBar.open(Component, null, {duration: 3000})**과 같은 형태를 가진다. 여기서 **두번째와 세번째 인자는 모든 파일에 동일한 옵션**으로 사용하고 있다.
+예를들어 Material 라이브러리의 **MatSnackBar**은 <strong>this.snackBar.open(Component, null, {duration: 3000})</strong>과 같은 형태를 가진다. 여기서 **두번째와 세번째 인자는 모든 파일에 동일한 옵션**으로 사용하고 있다.
 
 인자순서, 옵션형태, 옵션값의 변경이 필요하면 무수히 많은 파일들을 수정하려면 쉽게 수정이 불가능할것이다.
 
