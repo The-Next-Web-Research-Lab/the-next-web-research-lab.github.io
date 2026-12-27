@@ -80,7 +80,7 @@ const topics = computed(() => {
     <section class="masthead">
       <div class="masthead-copy">
         <p class="kicker">THE NEXT WEB RESEARCH LAB</p>
-        <h1>이해하기 쉬운 코드와<br>더 나은 웹을 고민합니다.</h1>
+        <h1>이해하기 쉬운 코드 위에,<br>직접 만들고 재어 봅니다.</h1>
         <p class="standfirst">
           2013년부터 프론트엔드 개발자로 일하며, 이해하기 쉬운 코드와
           성능 최적화를 고민하고 있습니다.
